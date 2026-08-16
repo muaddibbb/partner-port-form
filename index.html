@@ -422,7 +422,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--green); cursor
         <td><select name="type1" dir="rtl"><option value="">-</option><option>פרטי</option><option>עסקי</option></select></td>
         <td><input type="text" name="owner1"></td>
         <td><input type="text" name="id1" dir="ltr"></td>
-        <td><select name="carrier1" dir="rtl"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option></select></td>
+        <td><select name="carrier1" dir="rtl" onchange="carrierChange(this)"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option><option value="אחר">אחר</option></select><input type="text" class="carrier-other" name="carrier1_other" placeholder="שם מפעיל" style="display:none;width:100%;margin-top:2px;font-size:11px;"></td>
         <td><input type="date" name="date1" dir="ltr"></td>
       </tr>
       <tr>
@@ -431,7 +431,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--green); cursor
         <td><select name="type2" dir="rtl"><option value="">-</option><option>פרטי</option><option>עסקי</option></select></td>
         <td><input type="text" name="owner2"></td>
         <td><input type="text" name="id2" dir="ltr"></td>
-        <td><select name="carrier2" dir="rtl"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option></select></td>
+        <td><select name="carrier2" dir="rtl" onchange="carrierChange(this)"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option><option value="אחר">אחר</option></select><input type="text" class="carrier-other" name="carrier2_other" placeholder="שם מפעיל" style="display:none;width:100%;margin-top:2px;font-size:11px;"></td>
         <td><input type="date" name="date2" dir="ltr"></td>
       </tr>
       <tr>
@@ -440,7 +440,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--green); cursor
         <td><select name="type3" dir="rtl"><option value="">-</option><option>פרטי</option><option>עסקי</option></select></td>
         <td><input type="text" name="owner3"></td>
         <td><input type="text" name="id3" dir="ltr"></td>
-        <td><select name="carrier3" dir="rtl"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option></select></td>
+        <td><select name="carrier3" dir="rtl" onchange="carrierChange(this)"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option><option value="אחר">אחר</option></select><input type="text" class="carrier-other" name="carrier3_other" placeholder="שם מפעיל" style="display:none;width:100%;margin-top:2px;font-size:11px;"></td>
         <td><input type="date" name="date3" dir="ltr"></td>
       </tr>
       <tr>
@@ -449,7 +449,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--green); cursor
         <td><select name="type4" dir="rtl"><option value="">-</option><option>פרטי</option><option>עסקי</option></select></td>
         <td><input type="text" name="owner4"></td>
         <td><input type="text" name="id4" dir="ltr"></td>
-        <td><select name="carrier4" dir="rtl"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option></select></td>
+        <td><select name="carrier4" dir="rtl" onchange="carrierChange(this)"><option value="">-</option><option>סלקום</option><option>הוט מובייל</option><option>גולן טלקום</option><option>רמי לוי</option><option>019 מובייל</option><option value="אחר">אחר</option></select><input type="text" class="carrier-other" name="carrier4_other" placeholder="שם מפעיל" style="display:none;width:100%;margin-top:2px;font-size:11px;"></td>
         <td><input type="date" name="date4" dir="ltr"></td>
       </tr>
     </tbody>
@@ -613,12 +613,24 @@ function setDates() {
   });
 }
 
+/* Carrier other */
+function carrierChange(sel) {
+  var inp = sel.nextElementSibling;
+  var isOther = sel.value === 'אחר';
+  inp.style.display = isOther ? '' : 'none';
+  if (!isOther) inp.value = '';
+}
+
 /* Reset */
 function resetForm() {
   if (!confirm('האם לנקות את כל הטופס?')) return;
   document.querySelectorAll('input[type="text"],input[type="tel"],input[type="date"],select').forEach(el => {
     if (el.classList.contains('prefill')) return;
     el.value = '';
+  });
+  document.querySelectorAll('.carrier-other').forEach(inp => {
+    inp.style.display = 'none';
+    inp.value = '';
   });
   clearSig('sig_rep');
   setDates();
